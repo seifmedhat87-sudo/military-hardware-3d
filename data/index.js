@@ -5,7 +5,21 @@ import { airdefense } from './airdefense.js';
 import { armor } from './armor.js';
 import { naval } from './naval.js';
 import { systems } from './systems.js';
+import { S } from './sources.js';
+import { deepFighters } from './deep-fighters.js';
 
+for (const it of fighters.items) {
+  const d = deepFighters[it.id];
+  if (d) { it.parts = it.parts.concat(d.parts); it.subsystems = d.subsystems; it.flows = d.flows; }
+}
+for (const c of [fighters, drones, missiles, airdefense, armor, naval, systems]) {
+  for (const it of c.items) {
+    it.sources = S[it.id] || [];
+    it.specs = it.specs.map(sp => (sp.length > 2 ? sp : [sp[0], sp[1], 0]));
+    it.subsystems = it.subsystems || [];
+    it.flows = it.flows || [];
+  }
+}
 export const categories = [fighters, drones, missiles, airdefense, armor, naval, systems];
 
 export const allItems = categories.flatMap(c => c.items.map(it => ({ ...it, cat: c.id, catName: c.name })));

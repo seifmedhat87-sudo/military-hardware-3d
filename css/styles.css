@@ -307,3 +307,27 @@ select.cmp-sel{background:#0b0f18; border:1px solid var(--line-2); color:var(--p
   *{animation-duration:.01ms !important; transition-duration:.01ms !important}
   html{scroll-behavior:auto}
 }
+
+/* ===== Deep-dive additions ===== */
+.rail-head-cat{padding:10px 10px 4px;font-size:10px;color:var(--dim);font-family:var(--mono);letter-spacing:.08em}
+.subtags{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 7px}
+.subtag{font-size:9.5px;font-family:var(--mono);color:var(--electric-2);background:rgba(47,123,255,.1);border:1px solid rgba(47,123,255,.25);border-radius:5px;padding:1px 6px}
+.flow{border:1px solid var(--line);border-radius:12px;background:rgba(14,19,29,.6);padding:12px 13px;margin-bottom:11px}
+.flow header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.flow h4{font-size:13.5px}
+.flow-desc{font-size:11.5px;color:var(--dim);line-height:1.7;margin-bottom:10px}
+.flow-play{font-size:10.5px;padding:5px 9px;border-radius:7px;border:1px solid rgba(47,123,255,.4);color:var(--electric-2);background:rgba(47,123,255,.1);white-space:nowrap}
+.flow-play:hover{background:rgba(47,123,255,.2)}
+.flow-steps .step{margin-bottom:11px;cursor:pointer;transition:background .2s,border-color .2s;border-radius:0 8px 8px 0;padding-block:2px}
+.flow-steps .step:hover{background:rgba(148,163,184,.05)}
+.flow-steps .step.on{background:rgba(47,123,255,.12);box-shadow:inset 2px 0 0 var(--electric)}
+.flow-steps .step.on::before{background:var(--electric);color:#fff;box-shadow:0 0 12px rgba(47,123,255,.8)}
+.subsys{border:1px solid var(--line);border-radius:12px;background:rgba(14,19,29,.6);padding:11px 13px;margin-bottom:9px;cursor:pointer;transition:all .2s}
+.subsys:hover{border-color:rgba(148,163,184,.35)}
+.subsys.on{border-color:rgba(47,123,255,.6);background:rgba(47,123,255,.12)}
+.subsys h4{font-size:13px;display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.subsys h4 span{font-family:var(--mono);font-size:10px;color:var(--dim);font-weight:400}
+.subsys p{font-size:11.5px;color:var(--muted);line-height:1.7}
+.srclist{margin:0;padding-inline-start:18px;font-size:11.5px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--electric-2);text-decoration:underline;text-underline-offset:2px}
+.srclink{color:var(--electric-2);font-size:10px;font-family:var(--mono)}

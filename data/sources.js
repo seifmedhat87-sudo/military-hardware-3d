@@ -1,0 +1,33 @@
+// مصادر منشورة عامة. كل رابط مُتحقَّق من وجوده (HTTP 200) وقت البناء.
+const W = t => ({ label: `Wikipedia — ${t.replace(/_/g, ' ')}`, url: `https://en.wikipedia.org/wiki/${t}` });
+
+export const S = {
+  f22: [W('Lockheed_Martin_F-22_Raptor')],
+  su57: [W('Sukhoi_Su-57')],
+  rafale: [W('Dassault_Rafale'), { label: 'Dassault Aviation — Rafale', url: 'https://www.dassault-aviation.com/en/defense/rafale/' }],
+  f35: [W('Lockheed_Martin_F-35_Lightning_II'), { label: 'Lockheed Martin — F-35', url: 'https://www.lockheedmartin.com/en-us/products/f-35.html' }],
+  tb2: [W('Baykar_Bayraktar_TB2'), { label: 'Baykar — Bayraktar TB2', url: 'https://www.baykartech.com/en/uav/bayraktar-tb2/' }],
+  mq9: [W('General_Atomics_MQ-9_Reaper')],
+  shahed: [W('HESA_Shahed_136')],
+  lancet: [W('ZALA_Lancet')],
+  iskander: [W('9K720_Iskander')],
+  tomahawk: [W('Tomahawk_(missile)')],
+  harpoon: [W('Harpoon_(missile)')],
+  amraam: [W('AIM-120_AMRAAM')],
+  s400: [W('S-400_missile_system')],
+  patriot: [W('MIM-104_Patriot')],
+  'iron-dome': [W('Iron_Dome')],
+  thaad: [W('Terminal_High_Altitude_Area_Defense')],
+  abrams: [W('M1_Abrams')],
+  leopard2: [W('Leopard_2')],
+  t90: [W('T-90')],
+  merkava: [W('Merkava')],
+  burke: [W('Arleigh_Burke-class_destroyer')],
+  virginia: [W('Virginia-class_submarine')],
+  fremm: [W('FREMM_frigate')],
+  aesa: [W('Active_electronically_scanned_array'), W('Airborne_early_warning_and_control')],
+  ew: [W('Electronic_warfare'), W('Radar_jamming_and_deception')],
+  datalink: [W('Link_16'), W('Tactical_data_link')],
+  turbofan: [W('Turbofan'), W('Jet_engine')],
+  stealth: [W('Stealth_technology'), W('Radar_absorbent_material')],
+};

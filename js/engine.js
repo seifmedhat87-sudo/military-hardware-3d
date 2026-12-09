@@ -279,6 +279,10 @@ export class Viewer {
     this.selected = null;
     this.sim = null;
     this.simT = 0;
+    this.subsystem = null;
+    this.sectionZ = 1;
+    this.clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1000);
+    this.renderer.localClippingEnabled = true;
     this.orbit = new Orbit(this.camera, this.renderer.domElement);
     this.clock = new THREE.Clock();
     this._resize = this.resize.bind(this);
@@ -297,12 +301,13 @@ export class Viewer {
 
   setModel(parts, opts = {}) {
     this.clear();
+
     this.modelOpts = opts;
     const group = new THREE.Group();
     let count = 0;
     for (const p of parts) {
       const geo = geoFromSpec(p.g);
-      const m = this.mats[p.m] || this.mats.hull;
+      const m = (this.mats[p.m] || this.mats.hull).clone();
       const mesh = new THREE.Mesh(geo, m);
       const pos = p.p || [0, 0, 0];
       mesh.position.set(pos[0], pos[1], pos[2]);
@@ -357,11 +362,66 @@ export class Viewer {
   setLayer(name, on) {
     this.layers[name] = on;
     for (const m of this.parts) {
+      const p = m.userData.part;
       const ls = m.userData.layers;
       if (!ls.length) continue;
-      const visible = ls.some(l => this.layers[l] !== false);
-      m.visible = visible;
+      m.visible = this.layerVisible(p);
     }
+  }
+
+  setSection(v) {
+    // v: 0..1 -> clip along Z (0 = full, 1 = fully cut)
+    this.sectionZ = v;
+    const box = new THREE.Box3().setFromObject(this.root);
+    const zmin = box.min.z, zmax = box.max.z;
+    const z = zmin + (zmax - zmin) * (0.02 + v * 0.98);
+    this.clipPlane.constant = z;
+    for (const m of this.parts) {
+      const mat = m.material;
+      mat.clippingPlanes = v > 0.005 ? [this.clipPlane] : null;
+      mat.needsUpdate = true;
+    }
+  }
+
+  setSubsystem(id) {
+    this.subsystem = id;
+    for (const m of this.parts) {
+      const p = m.userData.part;
+      const inSub = !id || (p.sub && p.sub.includes(id));
+      m.visible = inSub ? (this.layerVisible(p) ? true : false) : true;
+      m.userData.dim = !inSub;
+      const mat = m.material;
+      if (!mat.userData._base) mat.userData._base = { e: mat.emissive.getHex(), i: mat.emissiveIntensity, o: mat.opacity, t: mat.transparent };
+      const b = mat.userData._base;
+      if (m.userData.dim) {
+        if (mat.transparent && b.o < 0.4) { mat.opacity = b.o; } else { mat.transparent = true; mat.opacity = 0.1; }
+      } else {
+        mat.opacity = b.o; mat.transparent = b.t;
+      }
+    }
+  }
+
+  highlight(ids, dimOthers = true) {
+    const set = new Set(ids || []);
+    for (const m of this.parts) {
+      const mat = m.material;
+      if (!mat.userData._base) mat.userData._base = { e: mat.emissive.getHex(), i: mat.emissiveIntensity, o: mat.opacity, t: mat.transparent };
+      const b = mat.userData._base;
+      if (!set.size) { mat.emissive.setHex(b.e); mat.emissiveIntensity = b.i; mat.opacity = b.o; mat.transparent = b.t; continue; }
+      if (set.has(m.name)) {
+        mat.emissive.setHex(0x2f7bff); mat.emissiveIntensity = 1.0;
+        mat.opacity = b.o; mat.transparent = b.t;
+      } else if (dimOthers) {
+        mat.emissive.setHex(b.e); mat.emissiveIntensity = b.i * 0.3;
+        mat.transparent = true; mat.opacity = Math.min(b.o, 0.12);
+      }
+    }
+  }
+
+  layerVisible(p) {
+    const ls = p.lay || [];
+    if (!ls.length) return true;
+    return ls.some(l => this.layers[l] !== false);
   }
 
   select(id) {
