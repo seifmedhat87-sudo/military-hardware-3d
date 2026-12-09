@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>منصة العتاد · افهم الأجزاء وطريقة العمل</title>
+<meta name="description" content="منصة ثلاثية الأبعاد لاستكشاف العتاد العسكري: مقاتلات، مسيّرات، صواريخ، دفاع جوي، مدرعات، بحري وأنظمة. افتح القطعة، فكّك أجزاءها، واعرف وظيفة كل جزء وطريقة عمله." />
+<meta name="theme-color" content="#05070c" />
+<meta property="og:title" content="منصة العتاد · افهم الأجزاء وطريقة العمل" />
+<meta property="og:description" content="تجربة ثلاثية الأبعاد لاستكشاف العتاد العسكري جزءًا بجزء." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./css/styles.css" />
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div><div class="bg-noise"></div></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#/" aria-label="منصة العتاد">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 2 29 9v14L16 30 3 23V9z" stroke="currentColor" stroke-width="1.4"/><path d="M16 8.5 23.5 12v8L16 24l-7.5-4v-8z" stroke="currentColor" stroke-width="1.1" opacity=".65"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/></svg>
+    </span>
+    <span class="brand-txt"><b>منصة العتاد</b><i>افهم الأجزاء وطريقة العمل</i></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#/" data-nav="home">الرئيسية</a>
+    <a href="#/sections" data-nav="sections">الأقسام</a>
+    <a href="#/principles" data-nav="principles">المبادئ</a>
+    <a href="#/compare" data-nav="compare">المقارنة</a>
+    <a href="#/about" data-nav="about">عن المنصة</a>
+  </nav>
+  <button class="icon-btn" id="navToggle" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <b>منصة العتاد</b>
+      <p>منصة استكشاف وفهم للعتاد العسكري المنشور علنًا. مادة تعليمية بصرية، لا تتضمن أي تفاصيل تصنيع أو تعليمات بناء.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#/sections">الأقسام السبعة</a>
+      <a href="#/principles">المبادئ الفيزيائية</a>
+      <a href="#/compare">المقارنة</a>
+      <a href="#/about">عن المنصة والمنهجية</a>
+    </div>
+    <div class="foot-meta">
+      <span>النماذج ثلاثية الأبعاد إجرائية (Procedural) مبنية للتوضيح، وليست مسحًا هندسيًا دقيقًا.</span>
+      <span>الأرقام المنشورة استرشادية وتختلف بحسب النسخة والتحديث.</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
