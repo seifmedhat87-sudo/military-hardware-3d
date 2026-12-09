@@ -331,7 +331,9 @@ export class Viewer {
     const center = box.getCenter(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
     const fov = this.camera.fov * Math.PI / 180;
-    const dist = (maxDim / 2) / Math.tan(fov / 2) * 1.55;
+    const aspect = this.camera.aspect || 1;
+    const fit = aspect < 1.05 ? 1.12 : (aspect < 1.4 ? 1.3 : 1.55);
+    const dist = (maxDim / 2) / Math.tan(fov / 2) * fit;
     this.orbit.target.copy(center);
     this.orbit.setFrame(dist, center);
     this.grid.position.y = box.min.y - 0.02;
