@@ -2,6 +2,7 @@ import { categories, allItems, getCategory, getItem, principles, totalParts } fr
 import { Viewer } from './engine.js';
 import { renderExplorer, destroyExplorer } from './explorer.js';
 import { startPrinciple } from './principles.js';
+import { playCinema } from './cinema.js';
 
 const app = document.getElementById('app');
 let heroViewer = null;
@@ -46,6 +47,10 @@ function viewHome() {
         </div>
       </div>
     </div>
+    <button class="hero-replay" id="replayCinema">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 5v14l11-7z"/></svg>
+      شاهد العرض السينمائي
+    </button>
     <div class="scroll-hint"><span>مرّر</span><i></i></div>
   </section>
 
@@ -98,6 +103,14 @@ function viewHome() {
   heroViewer.orbit.autoSpeed = 0.16;
   heroViewer.orbit.tRadius *= 1.35;
   heroViewer.grid.material.opacity = 0.18;
+
+  document.getElementById('replayCinema').addEventListener('click', () => {
+    const stop = playCinema(() => { stop(); });
+  });
+  if (!sessionStorage.getItem('cinemaSeen')) {
+    sessionStorage.setItem('cinemaSeen', '1');
+    setTimeout(() => { const stop = playCinema(() => { stop(); }); }, 420);
+  }
 }
 
 /* ---------- sections list ---------- */
